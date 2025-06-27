@@ -126,11 +126,16 @@ func dirFiles(fs FS, dir string) (primary []string, diags hcl.Diagnostics) {
 // fileExt returns the Terraform configuration extension of the given
 // path, or a blank string if it is not a recognized extension.
 func fileExt(path string) string {
-	if strings.HasSuffix(path, ".tf") {
-		return ".tf"
-	} else if strings.HasSuffix(path, ".tf.json") {
+	switch {
+	case strings.HasSuffix(path, ".tf.json"):
 		return ".tf.json"
-	} else {
+	case strings.HasSuffix(path, ".tofu.json"):
+		return ".tofu.json"
+	case strings.HasSuffix(path, ".tf"):
+		return ".tf"
+	case strings.HasSuffix(path, ".tofu"):
+		return ".tofu"
+	default:
 		return ""
 	}
 }
